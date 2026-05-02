@@ -1,0 +1,47 @@
+# Reusable workflow: valida nome da branch.
+#
+# Uso:
+#   jobs:
+#     validate:
+#       uses: aelbra/.github/.github/workflows/branch-name.yml@main
+#
+# Aceita:
+#   - <usuario>/<sigla>-<numero>-<descricao>
+#       ex: felipe-allmeida/ael-123-fix-login
+#   - <sigla>-<numero>/<descricao>
+#       ex: AEL-123/fix-login
+#   - dependabot/* e renovate/*
+
+name: Branch name (reusable)
+
+on:
+  workflow_call:
+
+jobs:
+  check:
+    name: Validate branch name
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check format
+        run: |
+          BRANCH="${{ github.head_ref || github.ref_name }}"
+          # Bypass para bots
+          if [[ "$BRANCH" =~ ^(dependabot|renovate)/ ]]; then
+            echo "Branch de bot, pulando validação."
+            exit 0
+          fi
+          # main e master sempre permitidos
+          if [[ "$BRANCH" == "main" || "$BRANCH" == "master" ]]; then
+            exit 0
+          fi
+          PATTERN1='^[a-z][a-z0-9-]*/[a-z]+-[0-9]+(-[a-z0-9-]+)?$'
+          PATTERN2='^[A-Z]+-[0-9]+/[a-z0-9-]+$'
+          if [[ "$BRANCH" =~ $PATTERN1 || "$BRANCH" =~ $PATTERN2 ]]; then
+            echo "Branch '$BRANCH' válida."
+            exit 0
+          fi
+          echo "::error::Branch '$BRANCH' fora do padrão."
+          echo "Aceito:"
+          echo "  <usuario>/<sigla>-<numero>-<descricao>  (ex: felipe-allmeida/ael-123-fix-login)"
+          echo "  <SIGLA>-<NUMERO>/<descricao>            (ex: AEL-123/fix-login)"
+          exit 1

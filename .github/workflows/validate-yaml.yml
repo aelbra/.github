@@ -1,0 +1,35 @@
+# Reusable workflow: valida todos os docker-compose*.yml do repo.
+#
+# Uso:
+#   jobs:
+#     validate:
+#       uses: aelbra/.github/.github/workflows/validate-yaml.yml@main
+
+name: Validate compose YAML (reusable)
+
+on:
+  workflow_call:
+
+jobs:
+  check:
+    name: docker compose config
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate
+        run: |
+          shopt -s globstar nullglob
+          ERRORS=0
+          for f in **/docker-compose*.yml; do
+            echo "checking $f"
+            if ! docker compose -f "$f" config > /dev/null 2>&1; then
+              echo "::error file=$f::compose inválido"
+              docker compose -f "$f" config 2>&1 | tail -5
+              ERRORS=$((ERRORS + 1))
+            fi
+          done
+          if [ $ERRORS -gt 0 ]; then
+            echo "::error::$ERRORS arquivo(s) com erro"
+            exit 1
+          fi
+          echo "Todos os YAML válidos"

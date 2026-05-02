@@ -1,0 +1,32 @@
+# Reusable workflow: valida o título de Pull Requests.
+#
+# Uso (em outro repo da org):
+#   jobs:
+#     validate:
+#       uses: aelbra/.github/.github/workflows/pr-title.yml@main
+#
+# Regra: ^(feat|fix|chore|ci|refactor|docs|test)\([A-Z]+-[0-9]+\): .+
+# Ex.: feat(AEL-188): adicionar autenticação Google
+
+name: PR title (reusable)
+
+on:
+  workflow_call:
+
+jobs:
+  check:
+    name: Validate PR title
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check format
+        run: |
+          TITLE="${{ github.event.pull_request.title }}"
+          PATTERN='^(feat|fix|chore|ci|refactor|docs|test)\([A-Z]+-[0-9]+\): .+'
+          if [[ ! "$TITLE" =~ $PATTERN ]]; then
+            echo "::error::PR title '$TITLE' não bate com o padrão exigido."
+            echo "Use: tipo(SIGLA-NUMERO): descrição"
+            echo "Tipos: feat | fix | chore | ci | refactor | docs | test"
+            echo "Ex.: feat(AEL-188): adicionar login Google"
+            exit 1
+          fi
+          echo "PR title '$TITLE' válido."
