@@ -5,8 +5,9 @@
 #     validate:
 #       uses: aelbra/.github/.github/workflows/pr-title.yml@main
 #
-# Regra: ^(feat|fix|chore|ci|refactor|docs|test)\([A-Z]+-[0-9]+\): .+
+# Regra: ^(feat|fix|chore|ci|refactor|docs|test)\([A-Z]+-[0-9]+(-[0-9]+)*\): .+
 # Ex.: feat(AEL-188): adicionar autenticação Google
+#      fix(PD-2026-0032): corrigir cruzamento de mensagens (código do SAU)
 
 name: PR title (reusable)
 
@@ -21,12 +22,13 @@ jobs:
       - name: Check format
         run: |
           TITLE="${{ github.event.pull_request.title }}"
-          PATTERN='^(feat|fix|chore|ci|refactor|docs|test)\([A-Z]+-[0-9]+\): .+'
+          PATTERN='^(feat|fix|chore|ci|refactor|docs|test)\([A-Z]+-[0-9]+(-[0-9]+)*\): .+'
           if [[ ! "$TITLE" =~ $PATTERN ]]; then
             echo "::error::PR title '$TITLE' não bate com o padrão exigido."
             echo "Use: tipo(SIGLA-NUMERO): descrição"
             echo "Tipos: feat | fix | chore | ci | refactor | docs | test"
             echo "Ex.: feat(AEL-188): adicionar login Google"
+            echo "     fix(PD-2026-0032): corrigir bug (código do SAU também é aceito)"
             exit 1
           fi
           echo "PR title '$TITLE' válido."
