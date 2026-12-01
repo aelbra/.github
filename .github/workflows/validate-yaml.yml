@@ -10,10 +10,12 @@ name: Validate compose YAML (reusable)
 on:
   workflow_call:
 
+# CI de pull request na máquina de POA quando existe a variável CI_RUNNER da organização (AEL-1416;
+# ver aelbra/infra, scripts/ci-runner-poa). Fora de pull_request, ou sem a variável, runner do GitHub.
 jobs:
   check:
     name: docker compose config
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(github.event_name == 'pull_request' && vars.CI_RUNNER || '"ubuntu-latest"') }}
     steps:
       - uses: actions/checkout@v4
       - name: Validate
