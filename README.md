@@ -11,8 +11,8 @@ Não é um app, não tem deploy. PRs aqui mudam regras pra **todos os repos** qu
 
 | Workflow | O que faz |
 |---|---|
-| `pr-title.yml` | Valida regex `tipo(AEL-NNN): descrição` |
-| `branch-name.yml` | Valida `<usuario>/<sigla>-<numero>-<descricao>` |
+| `pr-title.yml` | Valida `tipo(SIGLA-NUMERO): descrição` — ex.: `feat(AEL-188): ...` ou, com código do SAU, `fix(PD-2026-0032): ...` |
+| `branch-name.yml` | Valida `<usuario>/<sigla>-<numero>-<descricao>` ou `<SIGLA>-<NUMERO>/<descricao>`; branches `dependabot/*` e `renovate/*` passam direto |
 | `validate-yaml.yml` | Roda `docker compose config` em todos os compose |
 
 ## Como importar em outro repo
