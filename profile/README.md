@@ -11,7 +11,7 @@ Org da Aelbra — código que mantém o datacenter ULBRA Cloud no ar.
 | [`ulbra-sau`](https://github.com/aelbra/ulbra-sau) | Sistema de atendimento (SAU) —.NET seguindo o padrão. |
 | [`ulbra-crm`](https://github.com/aelbra/ulbra-crm) | CRM — Node.js. |
 | [`ulbra-student-dashboard`](https://github.com/aelbra/ulbra-student-dashboard) | Dashboard do aluno. |
-| [`ulbra-cred`](https://github.com/aelbra/ulbra-cred) | Sistema de credenciais. |
+| [`ulbra-cred`](https://github.com/aelbra/ulbra-cred) | Sistema de credores. |
 | [`ultra-totem`](https://github.com/aelbra/ultra-totem) | Aplicação de totem. |
 
 ## Convenções (válidas em todos os repos)
