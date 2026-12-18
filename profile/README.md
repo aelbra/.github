@@ -52,5 +52,4 @@ jobs:
 | Painel | URL |
 |---|---|
 | SigNoz (APM) | https://signoz.ulbra.ai |
-| Apps registradas | https://apps.ulbra.ai |
-| Traefik dashboard | https://traefik.ulbra.ai |
+
