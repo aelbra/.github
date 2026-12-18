@@ -8,7 +8,7 @@ Org da Aelbra — código que mantém o datacenter ULBRA Cloud no ar.
 |---|---|
 | [`infra`](https://github.com/aelbra/infra) | Stacks Docker Swarm, Traefik, SigNoz, host-monitoring. Provisionamento de servidores. |
 | [`template-app`](https://github.com/aelbra/template-app) | Template para novas aplicações — usar via "Use this template". |
-| [`ulbra-sau`](https://github.com/aelbra/ulbra-sau) | Sistema de atendimento (SAU) — referência de app .NET seguindo o padrão. |
+| [`ulbra-sau`](https://github.com/aelbra/ulbra-sau) | Sistema de atendimento (SAU) —.NET seguindo o padrão. |
 | [`ulbra-crm`](https://github.com/aelbra/ulbra-crm) | CRM — Node.js. |
 | [`ulbra-student-dashboard`](https://github.com/aelbra/ulbra-student-dashboard) | Dashboard do aluno. |
 | [`ulbra-cred`](https://github.com/aelbra/ulbra-cred) | Sistema de credenciais. |
